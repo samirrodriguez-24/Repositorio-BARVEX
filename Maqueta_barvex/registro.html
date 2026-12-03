@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - BARVEX</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="Css/Estilos.css">
+</head>
+
+<body>
+    <div class="register-container">
+        <!-- Lado izquierdo: Imagen de fondo y eslogan -->
+        <div class="login-left">
+            <div class="overlay-content">
+                <h2>Únete a la élite</h2>
+                <p>Crea tu cuenta y reserva en segundos.</p>
+            </div>
+        </div>
+
+        <!-- Lado derecho: Formulario -->
+        <div class="login-right">
+            <div class="form-wrapper">
+                
+                <header>
+                    <nav class="navbar">
+                        <a href="index.html" class="logo">BAR<span>VEX</span></a>
+                    </nav>
+                </header>
+            
+                <h1>Crear cuenta</h1>
+                <p class="subtitle">Selecciona tu perfil y completa el formulario.</p>
+
+                <!-- SELECTOR DE ROLES -->
+                <div class="role-selector-section">
+                    <span class="role-title">Selecciona tu tipo de cuenta</span>
+                    <div class="role-buttons">
+                        <button type="button" class="role-btn active" onclick="seleccionarRol('cliente', this)">Cliente</button>
+                        <button type="button" class="role-btn" onclick="seleccionarRol('propietario', this)">Propietario</button>
+                        <button type="button" class="role-btn" onclick="seleccionarRol('barbero', this)">Barbero</button>
+                        <button type="button" class="role-btn" onclick="seleccionarRol('admin', this)">Admin</button>
+                    </div>
+                </div>
+
+                <!-- Formulario de registro -->
+                <form id="form-registro" action="###" method="POST">
+                    <!-- Campo oculto para enviar el rol seleccionado -->
+                    <input type="hidden" id="rol_seleccionado" name="rol" value="cliente">
+
+                    <!-- CAMPOS COMUNES (CLIENTE Y ADMIN) -->
+                    <label for="nombre">NOMBRE COMPLETO</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                    
+                    <label for="correo">CORREO ELECTRÓNICO</label>
+                    <input type="email" id="correo" name="correo" placeholder="tu@email.com" required>
+                    
+                    <label for="telefono">TELÉFONO</label>
+                    <input type="text" id="telefono" name="telefono" placeholder="Tu teléfono" required>
+
+                    <!-- CAMPOS EXCLUSIVOS PARA PROPIETARIO -->
+                    <div id="campos-propietario" style="display: none;">
+                        <div class="section-divider">Datos de la Barbería</div>
+                        
+                        <label for="nombre_barberia">NOMBRE DE LA BARBERÍA</label>
+                        <input type="text" id="nombre_barberia" name="nombre_barberia" placeholder="Ej. The Gentleman's Cut">
+
+                        <label for="direccion_barberia">DIRECCIÓN DEL LOCAL</label>
+                        <input type="text" id="direccion_barberia" name="direccion_barberia" placeholder="Ej. Av. Principal 234, Centro">
+
+                        <label for="telefono_barberia">TELÉFONO DE LA BARBERÍA</label>
+                        <input type="text" id="telefono_barberia" name="telefono_barberia" placeholder="Teléfono del local">
+
+                
+                    </div>
+
+                    <!-- CAMPOS EXCLUSIVOS PARA BARBERO -->
+                    <div id="campos-barbero" style="display: none;">
+                        <div class="section-divider">Lugar de Trabajo</div>
+                        
+                        <label for="barberia_trabajo">SELECCIONA TU BARBERÍA</label>
+                        <select id="barberia_trabajo" name="barberia_trabajo" class="custom-select">
+                            <option value="" disabled selected>Elige la barbería donde trabajas...</option>
+                            <option value="1">The Gentleman's Cut</option>
+                            <option value="2">Black & Sharp</option>
+                        </select>
+                    </div>
+
+                    <!-- CONTRASEÑAS -->
+                    <label for="contrasena">CONTRASEÑA</label>
+                    <input type="password" id="contrasena" name="contrasena" placeholder="•••••••" required>
+
+                    <label for="confirmar_contrasena">CONFIRMAR CONTRASEÑA</label>
+                    <input type="password" id="confirmar_contrasena" name="confirmar_contrasena" placeholder="•••••••" required>
+
+                    <!-- OPCIONES -->
+                    <div class="form-options">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="recuerdame" name="recuerdame">
+                            <label for="recuerdame">Recordarme</label>
+                        </div>
+                        <a href="recuperar_contrasena.html" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" id="btn-submit-registro" class="btn-submit">Crear cuenta</button>
+
+                    <p class="register-text">¿Ya tienes una cuenta? <a href="iniciarsesion.html">Iniciar sesión</a></p>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle con Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Lógica externa del registro -->
+    <script src="Js/Registro.js"></script>
+</body>
+</html>

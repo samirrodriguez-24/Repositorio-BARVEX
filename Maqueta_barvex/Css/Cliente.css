@@ -1,0 +1,257 @@
+/* =================================
+   VISTA CLIENTE - BUSCADOR Y CARDS
+================================= */
+
+.client-main {
+    padding: 45px 4.2% 70px;
+    background-color: #0D0D0D;
+    min-height: calc(100vh - 77px);
+}
+
+.client-header {
+    margin-bottom: 28px;
+}
+
+.client-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #F5F0DF;
+    margin-bottom: 6px;
+}
+
+.client-header p {
+    color: #858585;
+    font-size: 15px;
+}
+
+/* BARRA DE BÚSQUEDA DOBLE */
+.search-section {
+    margin-bottom: 35px;
+}
+
+.search-bar-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 16px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #141414;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    padding: 13px 18px;
+    transition: border-color 0.25s;
+}
+
+.search-box:focus-within {
+    border-color: #C9A646;
+}
+
+.search-emoji {
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #F5F0DF;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #6E6E6E;
+}
+
+/* CUADRÍCULA DE BARBERÍAS */
+.client-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.client-barberia-card {
+    background-color: #141414;
+    border: 1px solid #242424;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.client-barberia-card:hover {
+    border-color: #A88B42;
+    transform: translateY(-4px);
+}
+
+/* IMAGEN SUPERIOR Y BADGE */
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.status-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.abierto {
+    background-color: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #34D399;
+}
+
+.status-badge.pendiente {
+    background-color: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #FBBF24;
+}
+
+/* CUERPO DE LA TARJETA */
+.card-body-custom {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.card-title-row h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #F5F0DF;
+    margin: 0;
+}
+
+.card-rating {
+    color: #C9A646;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.card-rating small {
+    color: #BDBDBD;
+    font-size: 13px;
+    margin-left: 3px;
+}
+
+.card-meta {
+    color: #858585;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+}
+
+.card-body-custom .services {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* BOTÓN DORADO ANCHO COMPLETO */
+.btn-ver-barberia {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #D6B14D;
+    color: #0D0D0D;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: auto;
+    transition: background-color 0.2s;
+}
+
+.btn-ver-barberia:hover {
+    background-color: #E5C261;
+    color: #0D0D0D;
+}
+
+.no-results {
+    text-align: center;
+    color: #858585;
+    padding: 40px 20px;
+    background-color: #141414;
+    border: 1px dashed #2A2A2A;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+/* NAVBAR EXCLUSIVO CLIENTE */
+
+.client-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.client-nav-link {
+    color: #9E9E9E;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.client-nav-link:hover,
+.client-nav-link.active {
+    color: #F5F0DF;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(201, 166, 70, 0.14);
+    border: 1px solid #C9A646;
+    color: #D6B14D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.user-avatar:hover {
+    background-color: rgba(201, 166, 70, 0.25);
+    color: #E5C261;
+    transform: scale(1.04);
+}
+
+/* RESPONSIVE VISTA CLIENTE */
+@media (max-width: 850px) {
+    .search-bar-grid,
+    .client-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

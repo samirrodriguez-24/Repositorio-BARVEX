@@ -5,47 +5,46 @@ function seleccionarRol(rol, boton) {
         inputRol.value = rol;
     }
 
-    // 2. Actualizar el estado visual activo de los botones
+    // 2. Actualizar estado visual de los botones
     document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
     if (boton) {
         boton.classList.add('active');
     }
 
-    // 3. Referencias a los contenedores dinámicos y al botón de envío
+    // 3. Referencias a contenedores y controles
     const divPropietario = document.getElementById('campos-propietario');
     const divBarbero = document.getElementById('campos-barbero');
     const btnSubmit = document.getElementById('btn-submit-registro');
 
-    const inputsPropietario = divPropietario.querySelectorAll('input');
-    const selectBarbero = document.getElementById('barberia_trabajo');
+    const inputsPropietario = divPropietario ? divPropietario.querySelectorAll('input[type="text"]') : [];
+    const selectBarbero = document.getElementById('id_barberia');
+    const inputEspecialidad = document.getElementById('especialidad');
 
-    // 4. Ocultar secciones extra por defecto y quitar 'required'
-    divPropietario.style.display = 'none';
-    divBarbero.style.display = 'none';
+    // 4. Ocultar secciones extra y limpiar 'required'
+    if (divPropietario) divPropietario.style.display = 'none';
+    if (divBarbero) divBarbero.style.display = 'none';
     inputsPropietario.forEach(input => input.required = false);
-    selectBarbero.required = false;
+    if (selectBarbero) selectBarbero.required = false;
+    if (inputEspecialidad) inputEspecialidad.required = false;
 
-    // 5. Mostrar campos y ajustar texto del botón según el rol
+    // 5. Configurar según el rol seleccionado
     switch (rol) {
         case 'propietario':
-            divPropietario.style.display = 'block';
+            if (divPropietario) divPropietario.style.display = 'block';
             inputsPropietario.forEach(input => input.required = true);
-            btnSubmit.textContent = 'Registrar Barbería y Cuenta';
+            if (btnSubmit) btnSubmit.textContent = 'Registrar Propietario y Barbería';
             break;
 
         case 'barbero':
-            divBarbero.style.display = 'block';
-            selectBarbero.required = true;
-            btnSubmit.textContent = 'Crear cuenta de Barbero';
-            break;
-
-        case 'admin':
-            btnSubmit.textContent = 'Guardar con perfil de Administrador';
+            if (divBarbero) divBarbero.style.display = 'block';
+            if (selectBarbero) selectBarbero.required = true;
+            if (inputEspecialidad) inputEspecialidad.required = true;
+            if (btnSubmit) btnSubmit.textContent = 'Crear cuenta de Barbero';
             break;
 
         case 'cliente':
         default:
-            btnSubmit.textContent = 'Crear cuenta';
+            if (btnSubmit) btnSubmit.textContent = 'Crear cuenta';
             break;
     }
 }
@@ -67,19 +66,53 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Manejo del perfil de Administrador (modo frontend / sin PHP activo)
-        if (rol === 'admin') {
-            e.preventDefault();
+        // Capturar datos comunes de la tabla Persona
+        const datosBase = {
+            doc: document.getElementById('doc').value.trim(),
+            nombres: document.getElementById('nombres').value.trim(),
+            apellidos: document.getElementById('apellidos').value.trim(),
+            correo: document.getElementById('correo').value.trim(),
+            telefono: document.getElementById('telefono').value.trim(),
+            rol: rol
+        };
 
-            const datosAdmin = {
-                nombre: document.getElementById('nombre').value.trim(),
-                correo: document.getElementById('correo').value.trim(),
-                telefono: document.getElementById('telefono').value.trim(),
-                rol: 'admin'
+        // Redirecciones usando tus nombres exactos de archivo
+        if (rol === 'cliente') {
+            e.preventDefault();
+            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosBase));
+            window.location.href = 'Cliente.html';
+
+        } else if (rol === 'propietario') {
+            e.preventDefault();
+            const datosPropietario = {
+                ...datosBase,
+                barberiaInicial: {
+                    nombre: document.getElementById('nombre_barberia').value.trim(),
+                    direccion: document.getElementById('direccion_barberia').value.trim(),
+                    telefono: document.getElementById('telefono_barberia').value.trim(),
+                    horario: 'Por definir',
+                    esAdminInicial: document.getElementById('propietario_admin').checked
+                }
             };
 
-            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosAdmin));
-            window.location.href = 'admin.html';
+            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosPropietario));
+            window.location.href = 'Propietario.html';
+
+        } else if (rol === 'barbero') {
+            e.preventDefault();
+            const selectBarberia = document.getElementById('id_barberia');
+            const nombreBarberia = selectBarberia.options[selectBarberia.selectedIndex].text;
+
+            const datosBarbero = {
+                ...datosBase,
+                id_barberia: selectBarberia.value,
+                nombre_barberia: nombreBarberia,
+                especialidad: document.getElementById('especialidad').value.trim(),
+                esAdminSede: false
+            };
+
+            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosBarbero));
+            window.location.href = 'Babero.html';
         }
     });
 });

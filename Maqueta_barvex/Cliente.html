@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cliente | BARVEX</title>
+    <title>Explorar Barberías | BARVEX</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    
-    <!-- Estilos globales (Navbar, Footer, colores y fuentes) -->
+
+    <!-- Estilos globales y exclusivos del módulo Cliente -->
     <link rel="stylesheet" href="Css/Estilos.css">
-    
-    <!-- Estilos exclusivos de la vista Cliente -->
     <link rel="stylesheet" href="Css/Cliente.css">
 
     <!-- Tipografías -->
@@ -21,7 +19,7 @@
 </head>
 <body>
 
-   <!-- NAVBAR CLIENTE -->
+    <!-- NAVBAR EXCLUSIVO CLIENTE -->
     <header class="header">
         <nav class="navbar">
             <a href="index.html" class="logo">
@@ -29,161 +27,165 @@
             </a>
 
             <div class="client-nav-right">
-                <a href="Mis_citas.html" class="client-nav-link">Mis citas</a>
-                <a href="Cliente.html" class="client-nav-link active">Buscar</a>
-                <a href="Perfil.html" class="user-avatar" title="Mi perfil">CL</a>
+                <a href="Cliente.html" class="client-nav-link active">Barberías</a>
+                <a href="mis_citas.html" class="client-nav-link">Mis Citas</a>
+                <a href="Iniciarsesion.html" class="user-avatar" title="Perfil de Cliente">JP</a>
             </div>
         </nav>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL CLIENTE -->
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="client-main">
+
         <div class="client-header">
-            <h1>Buscar Barberías</h1>
-            <p>Encuentra la barbería perfecta para ti.</p>
+            <h1>Explorar Barberías</h1>
+            <p>Encuentra la barbería perfecta cerca de ti</p>
         </div>
 
-        <!-- Barra de Búsqueda doble (Nombre/Ciudad + Ubicación) -->
+        <!-- BUSCADORES -->
         <section class="search-section">
             <div class="search-bar-grid">
                 <div class="search-box">
                     <span class="search-emoji">🔍</span>
-                    <input type="text" id="inputNombre" placeholder="Buscar por nombre o ciudad..." oninput="filtrarBarberias()">
+                    <input type="text" id="inputNombre" placeholder="Buscar por nombre, ciudad o servicios..." oninput="filtrarBarberias()">
                 </div>
 
                 <div class="search-box">
                     <span class="search-emoji">📍</span>
-                    <input type="text" id="inputUbicacion" placeholder="Ubicación" oninput="filtrarBarberias()">
+                    <input type="text" id="inputUbicacion" placeholder="Filtrar por ubicación..." oninput="filtrarBarberias()">
                 </div>
             </div>
         </section>
 
-        <!-- Cuadrícula de Tarjetas de Barberías -->
-        <section class="barberias-grid-section" id="barberias">
-            <div class="client-cards-grid" id="listaBarberias">
+        <!-- GRID DE BARBERÍAS -->
+        <section class="client-cards-grid" id="listaBarberias">
 
-                <!-- TARJETA 1 -->
-                <article class="client-barberia-card" data-nombre="The Gentleman's Cut" data-ubicacion="Av. Principal 234, Centro">
-                    <div class="card-img-wrapper">
-                        <img src="Imagenes/barberia1.jpg" alt="The Gentleman's Cut">
-                        <span class="status-badge abierto">Abierto</span>
-                    </div>
-                    <div class="card-body-custom">
-                        <div class="card-title-row">
-                            <h3>The Gentleman's Cut</h3>
-                            <span class="card-rating">★★★★★ <small>4.9</small></span>
-                        </div>
-                        <p class="card-meta">📍 Av. Principal 234, Centro</p>
-                        <p class="card-meta">🕒 Lun-Sáb 9:00-20:00</p>
-                        <div class="services">
-                            <span>Corte clásico</span>
-                            <span>Degradado</span>
-                            <span>Barba</span>
-                        </div>
-                        <a href="#" class="btn-ver-barberia">Ver barbería</a>
-                    </div>
-                </article>
+            <!-- CARD 1 -->
+            <article class="client-barberia-card" data-nombre="the gentleman's cut" data-ubicacion="av. principal 234, centro">
+                <div class="card-img-wrapper">
+                    <img src="Imagenes/barberia1.jpg" alt="The Gentleman's Cut">
+                    <span class="status-badge abierto">Abierto</span>
+                </div>
 
-                <!-- TARJETA 2 -->
-                <article class="client-barberia-card" data-nombre="Black & Sharp" data-ubicacion="Calle Reforma 89, Polanco">
-                    <div class="card-img-wrapper">
-                        <img src="Imagenes/barberia2.jpg" alt="Black & Sharp">
-                        <span class="status-badge abierto">Abierto</span>
+                <div class="card-body-custom">
+                    <div class="card-title-row">
+                        <h3>The Gentleman's Cut</h3>
+                        <span class="card-rating">★★★★★ <small>4.9</small></span>
                     </div>
-                    <div class="card-body-custom">
-                        <div class="card-title-row">
-                            <h3>Black & Sharp</h3>
-                            <span class="card-rating">★★★★★ <small>4.7</small></span>
-                        </div>
-                        <p class="card-meta">📍 Calle Reforma 89, Polanco</p>
-                        <p class="card-meta">🕒 Mar-Dom 10:00-21:00</p>
-                        <div class="services">
-                            <span>Degradado</span>
-                            <span>Diseño</span>
-                            <span>Barba</span>
-                        </div>
-                        <a href="#" class="btn-ver-barberia">Ver barbería</a>
-                    </div>
-                </article>
 
-                <!-- TARJETA 3 -->
-                <article class="client-barberia-card" data-nombre="Gold Line Barbershop" data-ubicacion="Blvd. Insurgentes 567">
-                    <div class="card-img-wrapper">
-                        <img src="Imagenes/barberia3.jpg" alt="Gold Line Barbershop">
-                        <span class="status-badge abierto">Abierto</span>
-                    </div>
-                    <div class="card-body-custom">
-                        <div class="card-title-row">
-                            <h3>Gold Line Barbershop</h3>
-                            <span class="card-rating">★★★★★ <small>4.8</small></span>
-                        </div>
-                        <p class="card-meta">📍 Blvd. Insurgentes 567</p>
-                        <p class="card-meta">🕒 Lun-Sáb 8:00-19:00</p>
-                        <div class="services">
-                            <span>Corte clásico</span>
-                            <span>Barba</span>
-                            <span>Diseño</span>
-                        </div>
-                        <a href="#" class="btn-ver-barberia">Ver barbería</a>
-                    </div>
-                </article>
+                    <p class="card-meta">📍 Av. Principal 234, Centro</p>
+                    <p class="card-meta">🕒 Lun-Sáb 9:00 - 20:00</p>
 
-                <!-- TARJETA 4 -->
-                <article class="client-barberia-card" data-nombre="Iron Fade" data-ubicacion="Col. Roma Norte 123">
-                    <div class="card-img-wrapper">
-                        <img src="Imagenes/barberia4.jpg" alt="Iron Fade">
-                        <span class="status-badge pendiente">Pendiente</span>
+                    <div class="services">
+                        <span>Corte clásico</span>
+                        <span>Barba</span>
+                        <span>Afeitado</span>
                     </div>
-                    <div class="card-body-custom">
-                        <div class="card-title-row">
-                            <h3>Iron Fade</h3>
-                            <span class="card-rating">★★★★★ <small>4.6</small></span>
-                        </div>
-                        <p class="card-meta">📍 Col. Roma Norte 123</p>
-                        <p class="card-meta">🕒 Lun-Dom 9:00-20:00</p>
-                        <div class="services">
-                            <span>Degradado</span>
-                            <span>Diseño</span>
-                            <span>Corte clásico</span>
-                        </div>
-                        <a href="#" class="btn-ver-barberia">Ver barbería</a>
+
+                    <a href="detalle_barberia.html" class="btn-ver-barberia">Ver barbería</a>
+                </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="client-barberia-card" data-nombre="black & sharp" data-ubicacion="calle reforma 89, polanco">
+                <div class="card-img-wrapper">
+                    <img src="Imagenes/barberia2.jpg" alt="Black & Sharp">
+                    <span class="status-badge abierto">Abierto</span>
+                </div>
+
+                <div class="card-body-custom">
+                    <div class="card-title-row">
+                        <h3>Black & Sharp</h3>
+                        <span class="card-rating">★★★★★ <small>4.8</small></span>
                     </div>
-                </article>
 
-            </div>
+                    <p class="card-meta">📍 Calle Reforma 89, Polanco</p>
+                    <p class="card-meta">🕒 Mar-Dom 10:00 - 21:00</p>
 
-            <!-- Mensaje cuando no hay coincidencias -->
-            <div id="sinResultados" class="no-results" style="display: none;">
-                No se encontraron barberías que coincidan con tu búsqueda.
-            </div>
+                    <div class="services">
+                        <span>Fade</span>
+                        <span>Diseño</span>
+                        <span>Tratamiento</span>
+                    </div>
+
+                    <a href="detalle_barberia.html" class="btn-ver-barberia">Ver barbería</a>
+                </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="client-barberia-card" data-nombre="royal blade barber" data-ubicacion="blvd. insurgentes 512, roma">
+                <div class="card-img-wrapper">
+                    <img src="Imagenes/barberia3.jpg" alt="Royal Blade Barber">
+                    <span class="status-badge abierto">Abierto</span>
+                </div>
+
+                <div class="card-body-custom">
+                    <div class="card-title-row">
+                        <h3>Royal Blade Barber</h3>
+                        <span class="card-rating">★★★★★ <small>4.9</small></span>
+                    </div>
+
+                    <p class="card-meta">📍 Blvd. Insurgentes 512, Roma</p>
+                    <p class="card-meta">🕒 Lun-Vie 9:00 - 19:00</p>
+
+                    <div class="services">
+                        <span>Corte</span>
+                        <span>Barba</span>
+                        <span>Masaje</span>
+                    </div>
+
+                    <a href="detalle_barberia.html" class="btn-ver-barberia">Ver barbería</a>
+                </div>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="client-barberia-card" data-nombre="crown & razor" data-ubicacion="av. chapultepec 178, condesa">
+                <div class="card-img-wrapper">
+                    <img src="Imagenes/barberia4.jpg" alt="Crown & Razor">
+                    <span class="status-badge pendiente">Pendiente</span>
+                </div>
+
+                <div class="card-body-custom">
+                    <div class="card-title-row">
+                        <h3>Crown & Razor</h3>
+                        <span class="card-rating">★★★★★ <small>4.7</small></span>
+                    </div>
+
+                    <p class="card-meta">📍 Av. Chapultepec 178, Condesa</p>
+                    <p class="card-meta">🕒 Lun-Sáb 10:00 - 20:00</p>
+
+                    <div class="services">
+                        <span>Corte moderno</span>
+                        <span>Color</span>
+                        <span>Barba</span>
+                    </div>
+
+                    <a href="detalle_barberia.html" class="btn-ver-barberia">Ver barbería</a>
+                </div>
+            </article>
+
         </section>
+
+        <!-- MENSAJE SIN RESULTADOS -->
+        <p id="sinResultados" class="no-results" style="display: none;">
+            No se encontraron barberías con esos criterios de búsqueda.
+        </p>
+
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <h2>BAR<span>VEX</span></h2>
-                <p>La plataforma premium de barberías.</p>
-            </div>
-
-            <nav class="footer-links">
-                <a href="#servicios">Servicios</a>
-                <a href="#barberos">Barberos</a>
-                <a href="#barberias">Barberías</a>
-                <a href="#nosotros">Nosotros</a>
-                <a href="#privacidad">Privacidad</a>
-                <a href="#terminos">Términos</a>
-            </nav>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>BARVEX</span>. Todos los derechos reservados.</p>
+            <p>Módulo de Clientes</p>
         </div>
-
-        <div class="footer-bottom"></div>
     </footer>
 
-    <!-- Bootstrap Bundle con Popper -->
+    <!-- Bootstrap Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 
-    <!-- Lógica de búsqueda -->
+    <!-- Lógica del buscador -->
     <script src="Js/Cliente.js"></script>
+
 </body>
 </html>

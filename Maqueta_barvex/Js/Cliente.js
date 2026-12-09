@@ -42,3 +42,16 @@ function filtrarBarberias() {
         mensajeSinResultados.style.display = visibles === 0 ? 'block' : 'none';
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Cargar iniciales del cliente en el avatar del navbar si existen en localStorage
+    const usuarioGuardado = localStorage.getItem('usuarioBARVEX');
+    if (usuarioGuardado) {
+        const datos = JSON.parse(usuarioGuardado);
+        if (datos.nombres && datos.apellidos) {
+            const iniciales = (datos.nombres[0] + datos.apellidos[0]).toUpperCase();
+            const avatar = document.querySelector('.user-avatar');
+            if (avatar) avatar.textContent = iniciales;
+        }
+    }
+});

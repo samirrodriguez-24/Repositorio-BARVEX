@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Citas | BARVEX</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Estilos globales y exclusivos de Mis Citas -->
+    <link rel="stylesheet" href="Css/Estilos.css">
+    <link rel="stylesheet" href="Css/MisCitas.css">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR CLIENTE -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                BAR<span>VEX</span>
+            </a>
+
+            <div class="client-nav-right">
+                <a href="Cliente.html" class="client-nav-link">Barberías</a>
+                <a href="mis_citas.html" class="client-nav-link active">Mis Citas</a>
+                <a href="Iniciarsesion.html" class="user-avatar" id="avatarClienteCitas" title="Perfil de Cliente">CL</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="citas-main">
+
+        <!-- ENCABEZADO -->
+        <div class="citas-top-bar">
+            <div>
+                <span class="section-tag">HISTORIAL Y RESERVAS</span>
+                <h1 id="tituloMisCitas">Mis Citas</h1>
+                <p>Consulta tus próximas reservas, revisa tu historial o cancela una cita si lo necesitas.</p>
+            </div>
+
+            <a href="Cliente.html" class="btn-gold">
+                + Agendar nueva cita
+            </a>
+        </div>
+
+        <!-- RESUMEN RÁPIDO -->
+        <section class="citas-kpi-grid">
+            <div class="citas-kpi-card">
+                <span class="kpi-label">PRÓXIMAS CITAS</span>
+                <h3 class="kpi-value gold-text" id="kpiProximas">0</h3>
+                <span class="kpi-sub">Confirmadas y pendientes</span>
+            </div>
+
+            <div class="citas-kpi-card">
+                <span class="kpi-label">COMPLETADAS</span>
+                <h3 class="kpi-value" id="kpiCompletadas">0</h3>
+                <span class="kpi-sub">Servicios realizados</span>
+            </div>
+
+            <div class="citas-kpi-card">
+                <span class="kpi-label">CANCELADAS</span>
+                <h3 class="kpi-value" id="kpiCanceladas">0</h3>
+                <span class="kpi-sub">Reservas anuladas</span>
+            </div>
+        </section>
+
+        <!-- FILTROS DE ESTADO -->
+        <div class="citas-filters" role="group" aria-label="Filtrar citas por estado">
+            <button type="button" class="filter-chip active" data-filtro="todas" onclick="filtrarCitas('todas', this)">
+                Todas
+            </button>
+            <button type="button" class="filter-chip" data-filtro="confirmada" onclick="filtrarCitas('confirmada', this)">
+                Próximas
+            </button>
+            <button type="button" class="filter-chip" data-filtro="completada" onclick="filtrarCitas('completada', this)">
+                Completadas
+            </button>
+            <button type="button" class="filter-chip" data-filtro="cancelada" onclick="filtrarCitas('cancelada', this)">
+                Canceladas
+            </button>
+        </div>
+
+        <!-- LISTADO DE CITAS -->
+        <section class="citas-list" id="contenedorMisCitas"></section>
+
+        <!-- ESTADO VACÍO -->
+        <div class="empty-citas-card" id="estadoSinCitas" style="display: none;">
+            <h3>No tienes citas en esta categoría</h3>
+            <p>Explora las barberías disponibles y reserva tu próximo corte o arreglo de barba.</p>
+            <a href="Cliente.html" class="btn-gold">Explorar barberías</a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>BARVEX</span>. Todos los derechos reservados.</p>
+            <p>Módulo de Clientes</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Lógica de Mis Citas -->
+    <script src="Js/MisCitas.js"></script>
+
+</body>
+</html>

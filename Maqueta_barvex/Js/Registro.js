@@ -71,20 +71,17 @@ document.addEventListener('DOMContentLoaded', () => {
             doc: document.getElementById('doc').value.trim(),
             nombres: document.getElementById('nombres').value.trim(),
             apellidos: document.getElementById('apellidos').value.trim(),
-            correo: document.getElementById('correo').value.trim(),
+            correo: document.getElementById('correo').value.trim().toLowerCase(),
             telefono: document.getElementById('telefono').value.trim(),
+            clave: contrasena,
             rol: rol
         };
 
-        // Redirecciones usando tus nombres exactos de archivo
-        if (rol === 'cliente') {
-            e.preventDefault();
-            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosBase));
-            window.location.href = 'Cliente.html';
+        let usuarioFinal = { ...datosBase };
+        let destino = 'Cliente.html';
 
-        } else if (rol === 'propietario') {
-            e.preventDefault();
-            const datosPropietario = {
+        if (rol === 'propietario') {
+            usuarioFinal = {
                 ...datosBase,
                 barberiaInicial: {
                     nombre: document.getElementById('nombre_barberia').value.trim(),
@@ -94,25 +91,38 @@ document.addEventListener('DOMContentLoaded', () => {
                     esAdminInicial: document.getElementById('propietario_admin').checked
                 }
             };
-
-            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosPropietario));
-            window.location.href = 'Propietario.html';
-
+            destino = 'Propietario.html';
         } else if (rol === 'barbero') {
-            e.preventDefault();
             const selectBarberia = document.getElementById('id_barberia');
             const nombreBarberia = selectBarberia.options[selectBarberia.selectedIndex].text;
 
-            const datosBarbero = {
+            usuarioFinal = {
                 ...datosBase,
                 id_barberia: selectBarberia.value,
                 nombre_barberia: nombreBarberia,
                 especialidad: document.getElementById('especialidad').value.trim(),
                 esAdminSede: false
             };
-
-            localStorage.setItem('usuarioBARVEX', JSON.stringify(datosBarbero));
-            window.location.href = 'Babero.html';
+            destino = 'Babero.html';
         }
+
+        e.preventDefault();
+
+        // Guardar en el arreglo de usuarios registrados para validar en Iniciarsesion.js
+        const listaUsuarios = JSON.parse(localStorage.getItem('usuariosRegistradosBARVEX') || '[]');
+        const indiceExistente = listaUsuarios.findIndex(
+            u => u.correo && u.correo.toLowerCase() === usuarioFinal.correo.toLowerCase()
+        );
+
+        if (indiceExistente !== -1) {
+            listaUsuarios[indiceExistente] = usuarioFinal;
+        } else {
+            listaUsuarios.push(usuarioFinal);
+        }
+
+        localStorage.setItem('usuariosRegistradosBARVEX', JSON.stringify(listaUsuarios));
+        localStorage.setItem('usuarioBARVEX', JSON.stringify(usuarioFinal));
+
+        window.location.href = destino;
     });
 });

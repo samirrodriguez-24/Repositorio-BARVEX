@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión - BARVEX</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="Css/Estilos.css">
+    <link rel="stylesheet" href="Css/Auth.css">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR MINIMALISTA -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                BAR<span>VEX</span>
+            </a>
+
+            <div class="nav-buttons">
+                <a href="index.html" class="login">← Volver al inicio</a>
+                <a href="registro.html" class="btn-outline-sm">Crear cuenta</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENEDOR DIVIDIDO -->
+    <div class="login-container">
+        
+        <!-- Lado izquierdo: Imagen de fondo y eslogan -->
+        <div class="login-left">
+            <div class="overlay-content">
+                <h2>El estilo que mereces.</h2>
+                <p>Más de 12,000 clientes ya reservan con BARVEX.</p>
+            </div>
+        </div>
+
+        <!-- Lado derecho: Formulario -->
+        <div class="login-right">
+            <div class="form-wrapper">
+                <h1>Bienvenido</h1>
+                <p class="subtitle">Ingresa a tu cuenta para continuar.</p>
+
+                <form action="procesar_login.php" method="POST">
+                    <label for="usuario">CORREO ELECTRÓNICO O USUARIO</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="tu@email.com" required>
+                    
+                    <label for="contrasena">CONTRASEÑA</label>
+                    <input type="password" id="contrasena" name="contrasena" placeholder="•••••••" required>
+                    
+                    <div class="form-options">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="recuerdame" name="recuerdame">
+                            <label for="recuerdame">Recordarme</label>
+                        </div>
+                        <a href="recuperar_contrasena.html" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Iniciar sesión</button>
+
+                    <p class="register-text">¿No tienes una cuenta? <a href="registro.html">Crear cuenta</a></p>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>BAR<span>VEX</span></h2>
+                <p>La plataforma premium de barberías. Reserva tu estilo en segundos.</p>
+            </div>
+
+            <nav class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="Iniciarsesion.html">Iniciar sesión</a>
+                <a href="registro.html">Crear cuenta</a>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>BARVEX</span>. Todos los derechos reservados.</p>
+            <p>Experiencia Premium en Barbería</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle con Popper -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="Js/Iniciarsesion.js"></script>
+
+</body>
+</html>

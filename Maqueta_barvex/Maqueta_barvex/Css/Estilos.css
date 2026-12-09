@@ -1,0 +1,546 @@
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0D0D0D;
+    color: #F5F0DF;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* =================================
+   NAVBAR GLOBAL Y MINIMALISTA
+================================= */
+
+.header {
+    width: 100%;
+    height: 77px;
+    background-color: #0D0D0D;
+    border-bottom: 1px solid #222;
+}
+
+.header .navbar {
+    height: 100%;
+    padding: 0 4.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+
+.logo {
+    color: #F5F0DF;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #C9A646;
+}
+
+.logo:hover {
+    color: #F5F0DF;
+}
+
+/* NAVEGACIÓN */
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a,
+.login {
+    color: #B0B0B0;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.login:hover {
+    color: #C9A646;
+}
+
+/* BOTONES GLOBALES */
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.login {
+    color: #BDBDBD;
+    font-weight: 600;
+}
+
+.btn-gold {
+    background-color: #C9A646;
+    color: #080808;
+    padding: 12px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-gold:hover {
+    background-color: #E0BD5E;
+    color: #080808;
+}
+
+.btn-outline {
+    border: 1px solid #C9A646;
+    color: #C9A646;
+    padding: 15px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #C9A646;
+    color: #0D0D0D;
+}
+
+.btn-outline-sm {
+    border: 1px solid #C9A646;
+    color: #C9A646;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn-outline-sm:hover {
+    background-color: #C9A646;
+    color: #0D0D0D;
+}
+
+.btn-dark {
+    background-color: #202020;
+    border: 1px solid #383838;
+    color: #F5F0DF;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-dark:hover {
+    background-color: #303030;
+    border-color: #C9A646;
+    color: #C9A646;
+}
+
+.btn-large {
+    padding: 20px 35px;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+/* ETIQUETAS DE SERVICIOS (COMPARTIDAS) */
+
+.services {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.services span {
+    color: #898989;
+    background-color: #202020;
+    border: 1px solid #303030;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+}
+
+
+/* =================================
+   HERO / PORTADA (INDEX)
+================================= */
+
+.hero {
+    min-height: 605px;
+    width: 100%;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10, 10, 10, 0.96) 0%,
+            rgba(10, 10, 10, 0.83) 45%,
+            rgba(10, 10, 10, 0.45) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(10, 10, 10, 0.75),
+            transparent
+        ),
+        url("../Imagenes/hero-barberia.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 60px 8.4%;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(201, 166, 70, 0.10);
+    border: 1px solid rgba(201, 166, 70, 0.3);
+    border-radius: 30px;
+    padding: 9px 20px;
+    color: #D6AE43;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.hero-tag span {
+    width: 8px;
+    height: 8px;
+    background-color: #C9A646;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 6vw, 88px);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #F5F0DF;
+    margin-bottom: 30px;
+}
+
+.hero h1 span {
+    color: #C9A646;
+}
+
+.hero p {
+    max-width: 730px;
+    color: #BDBDBD;
+    font-size: 21px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* =================================
+   SECCIÓN BARBERÍAS (INDEX)
+================================= */
+
+.barberias {
+    padding: 70px 4.2%;
+    background-color: #0D0D0D;
+}
+
+.section-header {
+    margin-bottom: 48px;
+}
+
+.section-tag {
+    color: #C9A646;
+    font-size: 15px;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: #F5F0DF;
+    font-size: 44px;
+    margin-top: 8px;
+}
+
+.barberias-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.barberia-card {
+    display: flex;
+    min-height: 225px;
+    background-color: #171717;
+    border: 1px solid #292929;
+    border-radius: 11px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.barberia-card:hover {
+    border-color: #A88B42;
+    transform: translateY(-4px);
+}
+
+.barberia-img {
+    width: 180px;
+    min-width: 180px;
+    object-fit: cover;
+}
+
+.barberia-info {
+    padding: 25px;
+}
+
+.barberia-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #F5F0DF;
+    margin-bottom: 9px;
+}
+
+.barberia-info p {
+    color: #858585;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.barberia-info .rating {
+    color: #C9A646;
+    font-size: 18px;
+    letter-spacing: -1px;
+}
+
+.rating span {
+    color: #BDBDBD;
+    letter-spacing: 0;
+    font-size: 15px;
+}
+
+.all-barberias {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+
+/* =================================
+   FOOTER (DIFERENCIADO DEL CUERPO)
+================================= */
+
+.footer {
+    width: 100%;
+    background-color: #141414;
+    border-top: 1px solid #2A2A2A;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    padding: 55px 5.4% 0;
+    margin-top: 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 45px;
+    gap: 40px;
+}
+
+.footer-brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #F5F0DF;
+    margin-bottom: 10px;
+}
+
+.footer-brand h2 span {
+    color: #C9A646;
+}
+
+.footer-brand p {
+    color: #9A9A9A;
+    font-size: 14px;
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 50px;
+    row-gap: 20px;
+}
+
+.footer-links a {
+    color: #9A9A9A;
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #C9A646;
+}
+
+.footer-bottom {
+    width: 100%;
+    border-top: 1px solid #242424;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #6E6E6E;
+    font-size: 13px;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-bottom span {
+    color: #C9A646;
+}
+
+
+/* =================================
+   RESPONSIVE GLOBAL
+================================= */
+
+@media (max-width: 900px) {
+    .barberias-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 60px 5%;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-buttons {
+        gap: 12px;
+    }
+
+    .login {
+        font-size: 13px;
+    }
+
+    .nav-buttons .btn-gold {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .btn-outline-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .hero-tag {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-large {
+        padding: 15px 22px;
+        font-size: 15px;
+    }
+
+    .barberias {
+        padding: 50px 5%;
+    }
+
+    .section-header h2 {
+        font-size: 34px;
+    }
+
+    .barberia-card {
+        flex-direction: column;
+    }
+
+    .barberia-img {
+        width: 100%;
+        height: 190px;
+    }
+
+    .barberia-info {
+        padding: 20px;
+    }
+
+    .footer {
+        padding: 40px 6% 0;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .footer-links {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
